@@ -44,7 +44,7 @@ public class TaskControllerTest {
         Long id = 1L;
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
         TaskStatus taskStatus = TaskStatus.TO_DO;
 
         TaskResponse expectedResponse = new TaskResponse(id, title, priority, dueDate, taskStatus );
@@ -68,7 +68,7 @@ public class TaskControllerTest {
         Long id = 1L;
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
         TaskStatus taskStatus = TaskStatus.TO_DO;
 
         TaskResponse expectedResponse = new TaskResponse(id, title, priority, dueDate, taskStatus);
@@ -76,7 +76,7 @@ public class TaskControllerTest {
         Long id1 = 2L;
         String title1 = "5 Page English Essay";
         Priority priority1 = Priority.HIGH;
-        LocalDate dueDate1 = LocalDate.of(2027, 12, 15);
+        LocalDate dueDate1 = LocalDate.now().plusDays(10);
         TaskStatus taskStatus1 = TaskStatus.TO_DO;
 
         TaskResponse expectedResponse1 = new TaskResponse(id1, title1, priority1, dueDate1, taskStatus1);
@@ -99,7 +99,7 @@ public class TaskControllerTest {
 
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
 
         TaskRequest taskRequest = new TaskRequest();
 
@@ -117,9 +117,9 @@ public class TaskControllerTest {
         {
             "title": "3 Page English Essay",
             "priority": "HIGH",
-            "dueDate": "2026-12-15"
+            "dueDate": "%s"
         }
-        """;
+        """.formatted(dueDate);
 
         mockMvc.perform(post("/api/tasks").contentType(MediaType.APPLICATION_JSON).content(requestBody))
                 .andExpect(status().isCreated())
@@ -139,7 +139,7 @@ public class TaskControllerTest {
         Long id = 1L;
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
         TaskStatus taskStatus = TaskStatus.TO_DO;
 
         TaskResponse taskResponse = new TaskResponse(id, title, priority, dueDate, taskStatus);
@@ -199,13 +199,15 @@ public class TaskControllerTest {
     @Test
     void shouldReturnBadRequestWhenTaskRequestIsInvalid() throws Exception {
 
+        LocalDate dueDate = LocalDate.now().plusDays(5);
+
         String requestBody = """
     {
         "title": "",
         "priority": "HIGH",
-        "dueDate": "2026-12-15"
+        "dueDate": "%s"
     }
-    """;
+    """.formatted(dueDate);
 
         mockMvc.perform(post("/api/tasks").contentType(MediaType.APPLICATION_JSON).content(requestBody)).andExpect(status().isBadRequest());
 
