@@ -72,7 +72,7 @@ class TaskIntegrationTest {
 
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
 
         TaskRequest taskRequest = new TaskRequest();
         taskRequest.setTitle(title);
@@ -143,7 +143,7 @@ class TaskIntegrationTest {
 
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
 
         Task task = new Task(title, priority, dueDate);
         task.setUser(savedUser);
@@ -153,7 +153,7 @@ class TaskIntegrationTest {
         TaskUpdateRequest taskUpdateRequest = new TaskUpdateRequest();
         taskUpdateRequest.setTitle("4 Page Essay");
         taskUpdateRequest.setPriority(Priority.LOW);
-        taskUpdateRequest.setDueDate(LocalDate.of(2027, 1, 15));
+        taskUpdateRequest.setDueDate(LocalDate.now().plusDays(10));
 
         String requestBody = objectMapper.writeValueAsString(taskUpdateRequest);
 
