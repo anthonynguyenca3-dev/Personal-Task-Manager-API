@@ -100,23 +100,24 @@ Task endpoints require JWT authentication.
 
 2. Create a MySQL database named `task_manager`.
 
-3. Configure the required environment variables:
-    - `DB_PASSWORD`
-    - `JWT_SECRET`
+3. Configure the MySQL connection in `application-dev.properties` to match your local MySQL host, port, and username.
 
-4. Run the application:
+4. Configure the required environment variables:
+   - `DB_PASSWORD`: MySQL password
+   - `JWT_SECRET`: Base64-encoded JWT signing key
 
-   `./gradlew bootRun`
+5. Run the application:
 
-5. The API will be available at `http://localhost:8080`.
+   `./gradlew bootRun --args='--spring.profiles.active=dev'`
+
+6. The API will be available at `http://localhost:8080`.
 
 Flyway manages the database migrations when the application starts.
 
 ## Running Tests
 
+The integration tests use a separate MySQL database named `task_manager_test`. Create this database before running the tests.
+
 Run the complete automated test suite:
 
 `./gradlew test`
-
-
-
