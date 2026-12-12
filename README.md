@@ -118,6 +118,31 @@ Flyway manages the database migrations when the application starts.
 
 The integration tests use a separate MySQL database named `task_manager_test`. Create this database before running the tests.
 
-Run the complete automated test suite:
+The test profile requires the following environment variables:
 
-`./gradlew test`
+- `DB_PASSWORD` — MySQL database password.
+- `JWT_SECRET` — Base64-encoded secret key used for JWT signing and validation.
+
+### Configure Environment Variables
+
+**macOS / Linux:**
+
+```bash
+export DB_PASSWORD=your_mysql_password
+export JWT_SECRET=your_base64_encoded_secret
+```
+
+**Windows PowerShell:**
+
+```powershell
+$env:DB_PASSWORD="your_mysql_password"
+$env:JWT_SECRET="your_base64_encoded_secret"
+```
+
+### Run the Test Suite
+
+After configuring the environment variables, run:
+
+```bash
+./gradlew clean test
+```
