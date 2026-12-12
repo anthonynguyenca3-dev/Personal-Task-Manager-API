@@ -108,7 +108,7 @@ class TaskIntegrationTest {
 
         String title = "3 Page English Essay";
         Priority priority = Priority.HIGH;
-        LocalDate dueDate = LocalDate.of(2026, 12, 15);
+        LocalDate dueDate = LocalDate.now().plusDays(5);
 
         Task task = new Task(title, priority, dueDate);
         task.setUser(savedUser);
